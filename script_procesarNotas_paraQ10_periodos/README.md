@@ -78,25 +78,25 @@ Ejemplo de Actualización desde mongodb
 Filtrar:
 
 {
-  grupo: { $in: ["10. A", "10. B"] },
+  grupo: { $in: ["8. A", "10. B"] },
   periodo: "TERCER PERIODO",
   tecnologia: { $gte: 3, $lte: 4 }         // cambiar el área
 }
 
 {
-  grupo: { $in: ["11. A", "11. B"] },
-  periodo: "TERCER PERIODO",
+  grupo: { $in: ["6. B"] },
+  periodo: "CUARTO PERIODO",
   $expr: {
     $and: [
       {
         $gte: [
-          { $convert: { input: "$quimica", to: "double", onError: null, onNull: null } },
+          { $convert: { input: "$matematicas", to: "double", onError: null, onNull: null } },
           3
         ]
       },
       {
         $lte: [
-          { $convert: { input: "$quimica", to: "double", onError: null, onNull: null } },
+          { $convert: { input: "$matematicas", to: "double", onError: null, onNull: null } },
           3.95
         ]
       }
@@ -108,9 +108,19 @@ despues cambiar texto:
 
 {
   $set: {
-    observaciones_quimica: "El estudiante demuestra una comprensión básica de los compuestos oxigenados de la química orgánica, reconociendo algunas de sus características y grupos funcionales. Sin embargo, necesita fortalecer la identificación, diferenciación y aplicación de las reglas de nomenclatura de estos compuestos.",
+    observaciones_matematicas: "Durante el periodo se trabajaron áreas, perímetros, volúmenes y tablas de frecuencia de doble entrada. Algunos estudiantes presentaron dificultades en la comprensión y aplicación de los procedimientos matemáticos. Se evidenció falta de compromiso en la entrega oportuna de trabajos y preparación para las evaluaciones, afectando los resultados académicos. Se recomienda fortalecer los hábitos de estudio, el repaso constante, la responsabilidad y la práctica de ejercicios para mejorar la comprensión y el desempeño en el área.",
     
-    metas_quimica: "Fortalecer la identificación y clasificación de los principales compuestos oxigenados (alcoholes, éteres, aldehídos, cetonas, ácidos carboxílicos y ésteres), aplicando correctamente las reglas de nomenclatura IUPAC y relacionando sus estructuras con sus respectivos grupos funcionales.",
+    metas_matematicas: "Fortalecer la comprensión y aplicación de fórmulas de áreas, perímetros y volúmenes. 2. Mejorar la interpretación y organización de información en tablas de frecuencia de doble entrada. 3. Desarrollar habilidades para resolver situaciones problema mediante procedimientos paso a paso. 4. Cumplir oportunamente con la entrega de talleres, tareas y actividades asignadas. 5. Fortalecer los hábitos de estudio y la preparación para las evaluaciones. 6. Demostrar mayor responsabilidad, autonomía y compromiso con el aprendizaje. Meta general: Consolidar las competencias matemáticas mediante la práctica constante, la comprensión de procedimientos y el cumplimiento responsable de los compromisos académicos.",
+    
+     rep_eva_idioma_extranjero:"Durante el cuarto periodo se desarrollaron los temas de áreas, perímetros, volúmenes y tablas de frecuencia de doble entrada. Se evidenciaron dificultades en la comprensión y aplicación de algunos procedimientos matemáticos, así como en la interpretación de situaciones problema. Es necesario fortalecer los hábitos de estudio, la práctica constante y la preparación para las evaluaciones. Asimismo, se requiere mayor responsabilidad en la entrega oportuna de trabajos y actividades, con el fin de mejorar el desempeño académico y avanzar en la adquisición de las competencias del área.",
+  }
+}
+
+{
+  $set: {
+    observaciones_educacion_cristiana: "La estudiante alcanza los logros básicos del área en el cierre de su bachillerato, demostrando comprensión de los principios éticos fundamentales, aunque con un desempeño intermitente en la recta final del año.",
+    
+    metas_educacion_cristiana: "Actuar con integridad, responsabilidad social y coherencia ética en todos los escenarios de su vida adulta, asumiendo las consecuencias de sus decisiones con madurez.",
 
     
   }

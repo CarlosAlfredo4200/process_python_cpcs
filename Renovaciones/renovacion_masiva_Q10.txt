@@ -1,0 +1,8 @@
+RENOVACIONES Q10:
+
+* institucional => estudiantes => renovacion masiva 
+* Seleccionar el año actual , secciones, grupos y en la parte inferior colocar el año entrante
+
+
+CREAR PERIODOS:
+* academico => estructuración => grados => seleccionar grado => año lectivo entrante => crear PERIODOS

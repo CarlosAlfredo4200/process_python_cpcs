@@ -149,18 +149,36 @@ try:
     # 4. LIMPIAR TEXTO
     # ===============================
     columnas_a_convertir = [
-        'codigoMatricula', 'nombre', 'tipoDocumento', 'numDocumento', 'grupo',
-        'promovido', 'observacion', 'rector', 'ccRector', 'secretaria',
-        'ccSecretaria', 'ciudadExpedicionRector', 'ciudadExpedicionSecretaria',
-        'dim_socioafectiva', 'dim_cognitiva', 'dim_etica', 'dim_corporal',
-        'dim_comunicativa', 'ingles', 'dim_espiritual', 'dim_estetica',
-        'musica', 'dim_acti_valoratica'
+            'codigoMatricula', 'nombre', 'tipoDocumento',
+            'numDocumento', 'grupo', 'promovido',
+            'observacion', 'rector', 'secretaria',
+            'ciudadExpedicionRector', 'ciudadExpedicionSecretaria',
+            'dim_socioafectiva', 'dim_cognitiva', 'dim_etica',
+            'dim_corporal', 'dim_comunicativa', 'ingles',
+            'dim_espiritual', 'dim_estetica', 'musica',
+            'dim_acti_valoratica'
     ]
 
     for col in columnas_a_convertir:
         if col in df.columns:
             df[col] = df[col].astype(str).str.strip()
-
+            
+            
+    # ===============================
+    # 4.1. CONVERTIR CÉDULAS A ENTEROS
+    # ===============================
+    columnas_enteras = [
+        'ccRector',
+        'ccSecretaria'
+    ]
+    
+    for col in columnas_enteras:
+        if col in df.columns:
+            df[col] = pd.to_numeric(
+                df[col],
+                errors='raise'
+            ).astype('Int64')
+    
     # ===============================
     # 5. CONVERTIR NÚMEROS
     # ===============================
@@ -181,7 +199,7 @@ try:
         'tecnologiaEInformatica',
         'Fisica',
         'Quimica',
-        'Filosofia'
+        'filosofia'
     ]
 
     for col in columnas_numericas:
